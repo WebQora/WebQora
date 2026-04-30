@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebQora – Building Digital Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & ROOT ────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #1a56ff;
+      --blue-light: #4d80ff;
+      --blue-glow: rgba(26,86,255,0.4);
+      --silver: #c8d0e0;
+      --silver-dark: #8892a4;
+      --bg: #080c14;
+      --bg2: #0d1220;
+      --bg3: #111827;
+      --card: rgba(255,255,255,0.035);
+      --border: rgba(255,255,255,0.07);
+      --text: #e8edf5;
+      --muted: #8892a4;
+      --wa: #25D366;
+      --radius: 16px;
+      --font-en: 'Rajdhani', sans-serif;
+      --font-ar: 'Cairo', sans-serif;
+      --font-title: 'Bebas Neue', sans-serif;
+      --font-tech: 'Orbitron', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-en);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body.ar {
+      font-family: var(--font-ar);
+      direction: rtl;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--blue); color: #fff; }
+
+    /* ─── SCROLLBAR ───────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ─── NOISE OVERLAY ───────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: .4;
+    }
+
+    /* ─── ANIMATED BG GRID ────────────────────────────────────── */
+    .grid-bg {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(26,86,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26,86,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* ─── GLOW ORBS ───────────────────────────────────────────── */
+    .orb {
+      position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+    }
+    .orb-1 { width: 600px; height: 600px; background: rgba(26,86,255,0.12); top: -200px; left: -200px; animation: orbFloat 12s ease-in-out infinite alternate; }
+    .orb-2 { width: 400px; height: 400px; background: rgba(26,86,255,0.08); bottom: 0; right: -100px; animation: orbFloat 15s ease-in-out infinite alternate-reverse; }
+    @keyframes orbFloat {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(40px, 30px) scale(1.1); }
+    }
+
+    /* ─── LAYOUT ──────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    section { position: relative; z-index: 1; }
+
+    /* ─── NAVBAR ──────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 16px 0;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(8,12,20,0.92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; }
+    .logo img { height: 44px; width: 44px; object-fit: contain; border-radius: 8px; }
+    .logo-text {
+      font-family: var(--font-tech);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--silver), var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--silver-dark); transition: color .3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--blue); transform: scaleX(0); transition: transform .3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--silver-dark);
+      padding: 7px 16px; border-radius: 8px; cursor: pointer;
+      font-family: var(--font-en); font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+      transition: all .3s; text-transform: uppercase;
+    }
+    .lang-btn:hover { border-color: var(--blue); color: var(--blue); }
+    body.ar .lang-btn { font-family: var(--font-ar); }
+    .nav-cta {
+      background: var(--blue); color: #fff;
+      padding: 9px 22px; border-radius: 10px;
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; transition: all .3s;
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--text); border-radius: 2px;
+      transition: all .3s;
+    }
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(8,12,20,0.98); backdrop-filter: blur(20px);
+      z-index: 99; flex-direction: column; align-items: center; justify-content: center;
+      gap: 40px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a, .mobile-menu button {
+      font-size: 1.5rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--text); background: none; border: none; cursor: pointer;
+      font-family: var(--font-en);
+    }
+    body.ar .mobile-menu a, body.ar .mobile-menu button { font-family: var(--font-ar); }
+    .close-menu {
+      position: absolute; top: 24px; right: 24px; font-size: 2rem !important;
+      color: var(--muted) !important; background: none; border: none; cursor: pointer;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 120px 0 80px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(26,86,255,0.1); border: 1px solid rgba(26,86,255,0.3);
+      padding: 6px 18px; border-radius: 50px; margin-bottom: 32px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--blue-light); animation: fadeUp .6s ease both;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px; background: var(--blue); border-radius: 50%;
+      animation: pulse 1.5s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.5); }
+    }
+    .hero-logo {
+      width: min(280px, 60vw); height: min(280px, 60vw);
+      margin: 0 auto 40px;
+      animation: logoReveal .8s ease both .2s;
+      filter: drop-shadow(0 0 40px var(--blue-glow));
+    }
+    @keyframes logoReveal {
+      from { opacity: 0; transform: scale(.8) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      letter-spacing: 6px; line-height: 1;
+      background: linear-gradient(135deg, #fff 30%, var(--silver) 60%, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: fadeUp .7s ease both .3s;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-family: var(--font-tech); font-size: clamp(.7rem, 2vw, .9rem);
+      letter-spacing: 6px; color: var(--blue-light); text-transform: uppercase;
+      animation: fadeUp .7s ease both .4s; margin-bottom: 28px;
+    }
+    .hero-desc {
+      max-width: 560px; margin: 0 auto 48px;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.8;
+      animation: fadeUp .7s ease both .5s;
+    }
+    .hero-btns {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 16px;
+      animation: fadeUp .7s ease both .6s;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--blue); color: #fff;
+      padding: 15px 36px; border-radius: 12px;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: all .3s; box-shadow: 0 0 30px var(--blue-glow);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-3px); box-shadow: 0 8px 40px var(--blue-glow); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border); padding: 15px 36px; border-radius: 12px;
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      transition: all .3s;
+    }
+    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-3px); }
+    .hero-stats {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 48px;
+      margin-top: 80px; animation: fadeUp .7s ease both .7s;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-title); font-size: 3rem; letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .stat-label { color: var(--muted); font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTION HEADER ──────────────────────────────────────── */
+    .sec-header { text-align: center; margin-bottom: 64px; }
+    .sec-tag {
+      display: inline-block; font-family: var(--font-tech);
+      font-size: .7rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--blue-light); margin-bottom: 16px;
+    }
+    .sec-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: 3px; line-height: 1.05;
+      background: linear-gradient(135deg, #fff 40%, var(--silver));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+    .sec-desc { color: var(--muted); max-width: 520px; margin: 0 auto; font-size: 1rem; line-height: 1.8; }
+    .sec-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+      margin: 20px auto 0; border-radius: 2px;
+    }
+
+    /* ─── SERVICES ────────────────────────────────────────────── */
+    .services { padding: 100px 0; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 40px 32px;
+      position: relative; overflow: hidden;
+      transition: all .4s ease;
+      cursor: default;
+    }
+    .service-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(26,86,255,0.06), transparent);
+      opacity: 0; transition: opacity .4s;
+    }
+    .service-card:hover { transform: translateY(-6px); border-color: rgba(26,86,255,0.4); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .service-card:hover::before { opacity: 1; }
+    .service-icon {
+      width: 56px; height: 56px; background: rgba(26,86,255,0.12);
+      border: 1px solid rgba(26,86,255,0.3); border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px; font-size: 1.5rem;
+      transition: all .4s;
+    }
+    .service-card:hover .service-icon { background: var(--blue); border-color: var(--blue); transform: scale(1.1); }
+    .service-title {
+      font-family: var(--font-tech); font-size: .95rem; font-weight: 700;
+      letter-spacing: 1px; margin-bottom: 12px; color: var(--text);
+    }
+    .service-desc { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+    .service-num {
+      position: absolute; top: 24px; right: 24px;
+      font-family: var(--font-title); font-size: 3rem; letter-spacing: 2px;
+      color: rgba(255,255,255,0.04); line-height: 1; pointer-events: none;
+    }
+    body.ar .service-num { left: 24px; right: auto; }
+
+    /* ─── PROCESS ─────────────────────────────────────────────── */
+    .process { padding: 100px 0; background: var(--bg2); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: ''; position: absolute; top: 32px; left: 10%; right: 10%;
+      height: 1px; background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    }
+    body.ar .process-steps::before { background: linear-gradient(270deg, transparent, var(--blue), transparent); }
+    .step {
+      padding: 0 24px; text-align: center; position: relative;
+    }
+    .step-circle {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px; font-family: var(--font-title); font-size: 1.5rem;
+      color: var(--blue); position: relative; z-index: 1;
+      box-shadow: 0 0 24px var(--blue-glow);
+      transition: all .4s;
+    }
+    .step:hover .step-circle { background: var(--blue); color: #fff; }
+    .step-title { font-family: var(--font-tech); font-size: .85rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+    .step-desc { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+
+    /* ─── PORTFOLIO ───────────────────────────────────────────── */
+    .portfolio { padding: 100px 0; }
+    .portfolio-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px;
+    }
+    .portfolio-card {
+      border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--border); position: relative;
+      aspect-ratio: 16/10; background: var(--bg3);
+      cursor: pointer; transition: all .4s;
+    }
+    .portfolio-card:hover { border-color: rgba(26,86,255,0.5); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .portfolio-visual {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; opacity: .15;
+    }
+    .portfolio-overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,12,20,.95) 40%, transparent);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+      transform: translateY(10px); opacity: .9; transition: all .4s;
+    }
+    .portfolio-card:hover .portfolio-overlay { transform: translateY(0); opacity: 1; }
+    .portfolio-tag {
+      font-family: var(--font-tech); font-size: .65rem; letter-spacing: 3px;
+      color: var(--blue-light); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .portfolio-name { font-family: var(--font-title); font-size: 1.6rem; letter-spacing: 2px; margin-bottom: 6px; }
+    .portfolio-desc { color: var(--muted); font-size: .82rem; line-height: 1.6; }
+
+    /* ─── WHY ─────────────────────────────────────────────────── */
+    .why { padding: 100px 0; background: var(--bg2); }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 24px; }
+    .why-item { display: flex; align-items: flex-start; gap: 16px; }
+    .why-check {
+      width: 36px; height: 36px; min-width: 36px; border-radius: 10px;
+      background: rgba(26,86,255,0.12); border: 1px solid rgba(26,86,255,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: var(--blue);
+    }
+    .why-item-title { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+    .why-item-desc { color: var(--muted); font-size: .88rem; line-height: 1.7; }
+    .why-visual {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 48px; text-align: center; position: relative; overflow: hidden;
+    }
+    .why-visual::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(26,86,255,0.12), transparent 70%);
+    }
+    .why-big-num {
+      font-family: var(--font-title); font-size: 5rem; letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .why-big-label { color: var(--muted); font-size: .85rem; letter-spacing: 3px; text-transform: uppercase; margin-top: 8px; }
+    .why-divider { width: 100%; height: 1px; background: var(--border); margin: 28px 0; }
+
+    /* ─── TESTIMONIALS ────────────────────────────────────────── */
+    .testimonials { padding: 100px 0; }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .testi-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px;
+      transition: all .4s;
+    }
+    .testi-card:hover { border-color: rgba(26,86,255,0.3); transform: translateY(-4px); }
+    .testi-stars { color: var(--blue); font-size: 1rem; letter-spacing: 3px; margin-bottom: 20px; }
+    .testi-text { color: var(--silver-dark); font-size: .92rem; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-title); font-size: 1.2rem; color: #fff; letter-spacing: 1px;
+    }
+    .testi-name { font-weight: 700; font-size: .9rem; }
+    .testi-role { color: var(--muted); font-size: .78rem; margin-top: 2px; }
+
+    /* ─── CONTACT ─────────────────────────────────────────────── */
+    .contact { padding: 100px 0; background: var(--bg2); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--silver-dark); }
+    .form-input, .form-textarea, .form-select {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px 18px;
+      color: var(--text); font-family: var(--font-en); font-size: .92rem;
+      transition: border-color .3s; outline: none; width: 100%;
+    }
+    body.ar .form-input, body.ar .form-textarea, body.ar .form-select { font-family: var(--font-ar); }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,255,0.1); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-select { appearance: none; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--blue); color: #fff; border: none;
+      padding: 15px 32px; border-radius: 12px; cursor: pointer;
+      font-family: var(--font-en); font-size: .9rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      transition: all .3s; box-shadow: 0 0 30px var(--blue-glow);
+      margin-top: 8px;
+    }
+    body.ar .form-submit { font-family: var(--font-ar); }
+    .form-submit:hover { background: var(--blue-light); transform: translateY(-2px); }
+    .contact-info { display: flex; flex-direction: column; gap: 32px; }
+    .contact-info-title {
+      font-family: var(--font-title); font-size: 2.5rem; letter-spacing: 2px;
+      background: linear-gradient(135deg, #fff, var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .contact-info-desc { color: var(--muted); font-size: .95rem; line-height: 1.8; }
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px; transition: all .3s;
+    }
+    .contact-method:hover { border-color: rgba(26,86,255,0.4); transform: translateX(4px); }
+    body.ar .contact-method:hover { transform: translateX(-4px); }
+    .method-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(26,86,255,0.12); border: 1px solid rgba(26,86,255,0.2);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .method-info { flex: 1; }
+    .method-label { font-size: .72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .method-value { font-weight: 600; font-size: .9rem; margin-top: 2px; color: var(--text); }
+
+    /* ─── WHATSAPP FLOAT ──────────────────────────────────────── */
+    .wa-float {
+      position: fixed; bottom: 32px; right: 32px; z-index: 99;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--wa); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+      transition: all .3s; cursor: pointer;
+      animation: waPop .5s ease both 1.5s;
+    }
+    body.ar .wa-float { left: 32px; right: auto; }
+    @keyframes waPop {
+      from { opacity: 0; transform: scale(0); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
+    .wa-float .wa-pulse {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: var(--wa); opacity: .5;
+      animation: waPulse 2s ease infinite;
+    }
+    @keyframes waPulse {
+      0% { transform: scale(1); opacity: .5; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+    .wa-tooltip {
+      position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%);
+      background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 14px; white-space: nowrap; font-size: .8rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    body.ar .wa-tooltip { right: auto; left: calc(100% + 12px); }
+    .wa-float:hover .wa-tooltip { opacity: 1; }
+
+    /* ─── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      padding: 64px 0 32px; border-top: 1px solid var(--border);
+      position: relative; z-index: 1;
+    }
+    .footer-inner {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px;
+    }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-logo { display: flex; align-items: center; gap: 12px; }
+    .footer-logo img { height: 36px; width: 36px; object-fit: contain; border-radius: 6px; }
+    .footer-logo-text {
+      font-family: var(--font-tech); font-size: 1rem; font-weight: 700; letter-spacing: 2px;
+      background: linear-gradient(135deg, var(--silver), var(--blue-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-tagline { color: var(--muted); font-size: .88rem; line-height: 1.7; max-width: 280px; }
+    .footer-socials { display: flex; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .95rem; color: var(--muted); transition: all .3s; cursor: pointer;
+    }
+    .social-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+    .footer-col h4 {
+      font-family: var(--font-tech); font-size: .75rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--text);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a { color: var(--muted); font-size: .88rem; transition: color .3s; }
+    .footer-col li a:hover { color: var(--blue); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 32px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { color: var(--muted); font-size: .82rem; }
+
+    /* ─── SCROLL REVEAL ───────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(32px); transition: all .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SUCCESS MSG ─────────────────────────────────────────── */
+    .success-msg {
+      display: none; background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 10px; padding: 14px 20px; text-align: center;
+      color: var(--wa); font-size: .9rem; font-weight: 600; margin-top: 12px;
+    }
+    .success-msg.show { display: block; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .why-grid, .contact-inner { grid-template-columns: 1fr; }
+      .why-visual { order: -1; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps::before { display: none; }
+      .hero-stats { gap: 32px; }
+      .stat-num { font-size: 2.2rem; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BG ELEMENTS -->
+<div class="grid-bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- ── NAV ────────────────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="logo" href="#">
+        <img src="1000615053.png" alt="WebQora Logo" onerror="this.style.display='none'" />
+        <span class="logo-text">WEBQORA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services" data-en="Services" data-ar="خدماتنا">Services</a></li>
+        <li><a href="#process" data-en="Process" data-ar="كيف نعمل">Process</a></li>
+        <li><a href="#portfolio" data-en="Work" data-ar="أعمالنا">Work</a></li>
+        <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">عربي</button>
+        <a href="#contact" class="nav-cta" data-en="Get Started" data-ar="ابدأ الآن">Get Started</a>
+      </div>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="toggleMenu()">✕</button>
+  <a href="#services" onclick="toggleMenu()" data-en="Services" data-ar="خدماتنا">Services</a>
+  <a href="#process" onclick="toggleMenu()" data-en="Process" data-ar="كيف نعمل">Process</a>
+  <a href="#portfolio" onclick="toggleMenu()" data-en="Work" data-ar="أعمالنا">Work</a>
+  <a href="#contact" onclick="toggleMenu()" data-en="Contact" data-ar="تواصل">Contact</a>
+  <button onclick="toggleLang(); toggleMenu();" style="color: var(--blue-light)" id="mobileLangBtn">عربي</button>
+</div>
+
+<!-- ── HERO ────────────────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span data-en="Available for New Projects" data-ar="متاحون لمشاريع جديدة">Available for New Projects</span>
+    </div>
+    <img src="1000615053.png" alt="WebQora" class="hero-logo"
+      onerror="this.outerHTML='<div class=\'hero-logo\' style=\'display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:5rem;letter-spacing:6px;background:linear-gradient(135deg,var(--silver),var(--blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;\'>WQ</div>'" />
+    <h1 class="hero-title" data-en="WEBQORA" data-ar="ويب قورا">WEBQORA</h1>
+    <p class="hero-sub" data-en="Building Digital Excellence" data-ar="نبني التميز الرقمي">Building Digital Excellence</p>
+    <p class="hero-desc" data-en="We craft high-performance websites and digital solutions that elevate brands and drive real results." data-ar="نصنع مواقع عالية الأداء وحلولاً رقمية تُعلي من شأن العلامات التجارية وتُحقق نتائج حقيقية.">We craft high-performance websites and digital solutions that elevate brands and drive real results.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary" data-en="🚀 Start Your Project" data-ar="🚀 ابدأ مشروعك">🚀 Start Your Project</a>
+      <a href="#portfolio" class="btn-secondary" data-en="✦ View Our Work" data-ar="✦ شاهد أعمالنا">✦ View Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label" data-en="Projects Delivered" data-ar="مشروع مُسلَّم">Projects Delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label" data-en="Client Satisfaction" data-ar="رضا العملاء">Client Satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label" data-en="Support Available" data-ar="دعم متاح">Support Available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ─────────────────────────────────────────────────── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag" data-en="What We Do" data-ar="ماذا نفعل">What We Do</div>
+      <h2 class="sec-title" data-en="OUR SERVICES" data-ar="خدماتنا">OUR SERVICES</h2>
+      <p class="sec-desc" data-en="From pixel-perfect design to rock-solid development — we cover every aspect of your digital presence." data-ar="من التصميم المثالي إلى التطوير المتين — نغطي كل جانب من جوانب وجودك الرقمي.">From pixel-perfect design to rock-solid development — we cover every aspect of your digital presence.</p>
+      <div class="sec-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">🌐</div>
+        <div class="service-title" data-en="Web Development" data-ar="تطوير المواقع">Web Development</div>
+        <p class="service-desc" data-en="Custom websites built with modern technologies. Fast, secure, and scalable solutions that grow with your business." data-ar="مواقع مخصصة مبنية بأحدث التقنيات. حلول سريعة وآمنة وقابلة للتوسع تنمو مع أعمالك.">Custom websites built with modern technologies. Fast, secure, and scalable solutions that grow with your business.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">02</div>
+        <div class="service-icon">⚡</div>
+        <div class="service-title" data-en="Custom Solutions" data-ar="حلول مخصصة">Custom Solutions</div>
+        <p class="service-desc" data-en="Tailored digital solutions built around your unique needs. From automation to integrations, we make it happen." data-ar="حلول رقمية مصممة حول احتياجاتك الفريدة. من الأتمتة إلى التكاملات، نحن نجعلها حقيقة.">Tailored digital solutions built around your unique needs. From automation to integrations, we make it happen.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">03</div>
+        <div class="service-icon">🎨</div>
+        <div class="service-title" data-en="UI/UX Design" data-ar="تصميم واجهة المستخدم">UI/UX Design</div>
+        <p class="service-desc" data-en="Beautiful interfaces that users love. We design experiences that convert visitors into loyal customers." data-ar="واجهات جميلة يحبها المستخدمون. نصمم تجارب تحوّل الزوار إلى عملاء أوفياء.">Beautiful interfaces that users love. We design experiences that convert visitors into loyal customers.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">🚀</div>
+        <div class="service-title" data-en="Performance & SEO" data-ar="الأداء وتحسين محركات البحث">Performance & SEO</div>
+        <p class="service-desc" data-en="Optimized for speed and search engines. We ensure your website ranks high and loads fast on every device." data-ar="مُحسَّن للسرعة ومحركات البحث. نضمن أن موقعك يتصدر النتائج ويُحمَّل بسرعة على كل جهاز.">Optimized for speed and search engines. We ensure your website ranks high and loads fast on every device.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">05</div>
+        <div class="service-icon">🛒</div>
+        <div class="service-title" data-en="E-Commerce" data-ar="التجارة الإلكترونية">E-Commerce</div>
+        <p class="service-desc" data-en="Powerful online stores that sell 24/7. We build conversion-focused e-commerce platforms that drive revenue." data-ar="متاجر إلكترونية قوية تبيع على مدار الساعة. نبني منصات تجارة إلكترونية تُركز على التحويل وتُدر الإيرادات.">Powerful online stores that sell 24/7. We build conversion-focused e-commerce platforms that drive revenue.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">06</div>
+        <div class="service-icon">🔧</div>
+        <div class="service-title" data-en="Maintenance & Support" data-ar="الصيانة والدعم">Maintenance & Support</div>
+        <p class="service-desc" data-en="We don't disappear after launch. Ongoing support, updates and maintenance keep your site running flawlessly." data-ar="لا نختفي بعد الإطلاق. الدعم المستمر والتحديثات والصيانة تُبقي موقعك يعمل بلا عيوب.">We don't disappear after launch. Ongoing support, updates and maintenance keep your site running flawlessly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ───────────────────────────────────────────────────── -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag" data-en="How We Work" data-ar="كيف نعمل">How We Work</div>
+      <h2 class="sec-title" data-en="OUR PROCESS" data-ar="منهجيتنا">OUR PROCESS</h2>
+      <p class="sec-desc" data-en="A clear, collaborative workflow that turns your vision into a live, polished product." data-ar="سير عمل واضح وتعاوني يحوّل رؤيتك إلى منتج حي ومصقول.">A clear, collaborative workflow that turns your vision into a live, polished product.</p>
+      <div class="sec-line"></div>
+    </div>
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-circle">01</div>
+        <h3 class="step-title" data-en="Discovery" data-ar="الاستكشاف">Discovery</h3>
+        <p class="step-desc" data-en="We listen, analyze your goals, and define the roadmap for success." data-ar="نستمع ونحلل أهدافك ونرسم خارطة الطريق نحو النجاح.">We listen, analyze your goals, and define the roadmap for success.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">02</div>
+        <h3 class="step-title" data-en="Design" data-ar="التصميم">Design</h3>
+        <p class="step-desc" data-en="We craft stunning designs that reflect your brand identity and delight users." data-ar="نصمم تصاميم رائعة تعكس هوية علامتك التجارية وتُسعد المستخدمين.">We craft stunning designs that reflect your brand identity and delight users.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">03</div>
+        <h3 class="step-title" data-en="Develop" data-ar="التطوير">Develop</h3>
+        <p class="step-desc" data-en="Clean, efficient code that brings designs to life with precision and speed." data-ar="كود نظيف وفعّال يُحيي التصاميم بدقة وسرعة.">Clean, efficient code that brings designs to life with precision and speed.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">04</div>
+        <h3 class="step-title" data-en="Launch" data-ar="الإطلاق">Launch</h3>
+        <p class="step-desc" data-en="We deploy, test, and monitor — ensuring a flawless go-live experience." data-ar="ننشر ونختبر ونراقب — لنضمن تجربة إطلاق لا تشوبها شائبة.">We deploy, test, and monitor — ensuring a flawless go-live experience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTFOLIO ─────────────────────────────────────────────────── -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag" data-en="Our Work" data-ar="أعمالنا">Our Work</div>
+      <h2 class="sec-title" data-en="SELECTED PROJECTS" data-ar="مشاريع مختارة">SELECTED PROJECTS</h2>
+      <p class="sec-desc" data-en="A glimpse into the digital experiences we've crafted for our clients." data-ar="لمحة عن التجارب الرقمية التي صنعناها لعملائنا.">A glimpse into the digital experiences we've crafted for our clients.</p>
+      <div class="sec-line"></div>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-visual">🛍️</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag" data-en="E-Commerce" data-ar="تجارة إلكترونية">E-Commerce</div>
+          <div class="portfolio-name" data-en="LuxeBrand Store" data-ar="متجر لوكس براند">LuxeBrand Store</div>
+          <div class="portfolio-desc" data-en="Premium fashion e-commerce with 300% conversion boost." data-ar="تجارة إلكترونية للأزياء الفاخرة مع زيادة 300٪ في التحويلات.">Premium fashion e-commerce with 300% conversion boost.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-visual">🏢</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag" data-en="Corporate" data-ar="شركات">Corporate</div>
+          <div class="portfolio-name" data-en="TechCorp Portal" data-ar="بوابة تك كورب">TechCorp Portal</div>
+          <div class="portfolio-desc" data-en="Enterprise portal serving 50K+ daily active users." data-ar="بوابة مؤسسية تخدم أكثر من 50 ألف مستخدم نشط يومياً.">Enterprise portal serving 50K+ daily active users.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-visual">🍽️</div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-tag" data-en="Restaurant" data-ar="مطاعم">Restaurant</div>
+          <div class="portfolio-name" data-en="Saveur Dining" data-ar="ساڤور للمأكولات">Saveur Dining</div>
+          <div class="portfolio-desc" data-en="Fine dining experience with online reservation system." data-ar="تجربة مطعم راقية مع نظام حجز إلكتروني.">Fine dining experience with online reservation system.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ─────────────────────────────────────────────────────── -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-content reveal">
+        <div class="sec-tag" data-en="Why WebQora" data-ar="لماذا ويب قورا">Why WebQora</div>
+        <h2 class="sec-title" style="text-align:left" data-en="WE DELIVER MORE THAN WEBSITES" data-ar="نُقدّم أكثر من مجرد مواقع">WE DELIVER MORE THAN WEBSITES</h2>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-check">✦</div>
+            <div>
+              <div class="why-item-title" data-en="Results-Driven Approach" data-ar="نهج قائم على النتائج">Results-Driven Approach</div>
+              <p class="why-item-desc" data-en="Every decision is tied to your business goals. We build to convert, not just to impress." data-ar="كل قرار مرتبط بأهدافك التجارية. نبني للتحويل وليس فقط للإعجاب.">Every decision is tied to your business goals. We build to convert, not just to impress.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✦</div>
+            <div>
+              <div class="why-item-title" data-en="Transparent Communication" data-ar="تواصل شفاف">Transparent Communication</div>
+              <p class="why-item-desc" data-en="No jargon. No surprises. Clear timelines and regular updates throughout your project." data-ar="لا مصطلحات معقدة. لا مفاجآت. جداول زمنية واضحة وتحديثات منتظمة طوال مشروعك.">No jargon. No surprises. Clear timelines and regular updates throughout your project.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✦</div>
+            <div>
+              <div class="why-item-title" data-en="Future-Ready Technology" data-ar="تقنية مستقبلية">Future-Ready Technology</div>
+              <p class="why-item-desc" data-en="Built with modern, scalable tech stacks that stand the test of time and traffic." data-ar="مبني بمجموعات تقنية حديثة وقابلة للتوسع تصمد أمام الزمن والحركة.">Built with modern, scalable tech stacks that stand the test of time and traffic.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check">✦</div>
+            <div>
+              <div class="why-item-title" data-en="Post-Launch Partnership" data-ar="شراكة ما بعد الإطلاق">Post-Launch Partnership</div>
+              <p class="why-item-desc" data-en="Your success is our success. We stay by your side with ongoing support and optimization." data-ar="نجاحك هو نجاحنا. نبقى بجانبك بدعم وتحسين مستمرَّين.">Your success is our success. We stay by your side with ongoing support and optimization.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual reveal">
+        <div class="why-big-num">50+</div>
+        <div class="why-big-label" data-en="Projects Launched" data-ar="مشروع مُطلق">Projects Launched</div>
+        <div class="why-divider"></div>
+        <div class="why-big-num">98%</div>
+        <div class="why-big-label" data-en="Happy Clients" data-ar="عملاء سعداء">Happy Clients</div>
+        <div class="why-divider"></div>
+        <div class="why-big-num">3+</div>
+        <div class="why-big-label" data-en="Years of Excellence" data-ar="سنوات من التميز">Years of Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────────────────────────────── -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag" data-en="Client Stories" data-ar="آراء العملاء">Client Stories</div>
+      <h2 class="sec-title" data-en="WHAT CLIENTS SAY" data-ar="ماذا يقول العملاء">WHAT CLIENTS SAY</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-en='"WebQora transformed our online presence completely. Our sales doubled within the first month of launch."' data-ar='"ويب قورا غيّرت وجودنا الإلكتروني بالكامل. تضاعفت مبيعاتنا خلال الشهر الأول من الإطلاق."'>"WebQora transformed our online presence completely. Our sales doubled within the first month of launch."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name" data-en="Ahmed Al-Karimi" data-ar="أحمد الكريمي">Ahmed Al-Karimi</div>
+            <div class="testi-role" data-en="CEO, LuxeBrand" data-ar="الرئيس التنفيذي، لوكس براند">CEO, LuxeBrand</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-en='"The team delivered beyond expectations. Professional, fast, and incredibly talented. Highly recommend."' data-ar='"قدّم الفريق أكثر من التوقعات. محترفون وسريعون وموهوبون بشكل لا يصدق. أنصح بهم بشدة."'>"The team delivered beyond expectations. Professional, fast, and incredibly talented. Highly recommend."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SM</div>
+          <div>
+            <div class="testi-name" data-en="Sara Mitchell" data-ar="سارة ميتشيل">Sara Mitchell</div>
+            <div class="testi-role" data-en="Marketing Director" data-ar="مديرة التسويق">Marketing Director</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-en='"Outstanding results! Our website now ranks #1 on Google and our traffic increased by 400%."' data-ar='"نتائج استثنائية! موقعنا الآن يتصدر جوجل وزادت زياراتنا بنسبة 400٪."'>"Outstanding results! Our website now ranks #1 on Google and our traffic increased by 400%."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">YN</div>
+          <div>
+            <div class="testi-name" data-en="Yousef Nasser" data-ar="يوسف ناصر">Yousef Nasser</div>
+            <div class="testi-role" data-en="Founder, TechStart" data-ar="مؤسس، تك ستارت">Founder, TechStart</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ───────────────────────────────────────────────────── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-tag" data-en="Get In Touch" data-ar="تواصل معنا">Get In Touch</div>
+      <h2 class="sec-title" data-en="START YOUR PROJECT" data-ar="ابدأ مشروعك">START YOUR PROJECT</h2>
+      <p class="sec-desc" data-en="Ready to build something amazing? Let's talk." data-ar="مستعد لبناء شيء رائع؟ لنتحدث.">Ready to build something amazing? Let's talk.</p>
+      <div class="sec-line"></div>
+    </div>
+    <div class="contact-inner">
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" data-en="Full Name" data-ar="الاسم الكامل">Full Name</label>
+            <input class="form-input" type="text" id="nameInput" placeholder="" data-placeholder-en="John Doe" data-placeholder-ar="أدخل اسمك" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
+            <input class="form-input" type="email" id="emailInput" placeholder="" data-placeholder-en="john@example.com" data-placeholder-ar="بريدك@مثال.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Service Needed" data-ar="الخدمة المطلوبة">Service Needed</label>
+          <select class="form-select form-input" id="serviceSelect">
+            <option value="" data-en="Select a service..." data-ar="اختر خدمة...">Select a service...</option>
+            <option value="web" data-en="Web Development" data-ar="تطوير المواقع">Web Development</option>
+            <option value="design" data-en="UI/UX Design" data-ar="تصميم واجهة المستخدم">UI/UX Design</option>
+            <option value="ecom" data-en="E-Commerce" data-ar="التجارة الإلكترونية">E-Commerce</option>
+            <option value="seo" data-en="SEO & Performance" data-ar="تحسين محركات البحث">SEO & Performance</option>
+            <option value="custom" data-en="Custom Solution" data-ar="حل مخصص">Custom Solution</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-en="Project Details" data-ar="تفاصيل المشروع">Project Details</label>
+          <textarea class="form-textarea" id="msgInput" placeholder="" data-placeholder-en="Tell us about your project..." data-placeholder-ar="أخبرنا عن مشروعك..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendViaWhatsApp()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span data-en="Send via WhatsApp" data-ar="أرسل عبر واتساب">Send via WhatsApp</span>
+        </button>
+        <div class="success-msg" id="successMsg">
+          <span data-en="✓ Redirecting to WhatsApp..." data-ar="✓ جارٍ التوجيه إلى واتساب...">✓ Redirecting to WhatsApp...</span>
+        </div>
+      </div>
+
+      <div class="contact-info reveal">
+        <h3 class="contact-info-title" data-en="LET'S BUILD SOMETHING GREAT" data-ar="لنبني شيئاً رائعاً">LET'S BUILD SOMETHING GREAT</h3>
+        <p class="contact-info-desc" data-en="We're always excited to hear about new projects. Whether you have a detailed brief or just an idea — reach out and let's make it happen." data-ar="نحن دائماً متحمسون لسماع مشاريع جديدة. سواء كان لديك وصف تفصيلي أو مجرد فكرة — تواصل معنا ولنجعلها حقيقة.">We're always excited to hear about new projects. Whether you have a detailed brief or just an idea — reach out and let's make it happen.</p>
+        <div class="contact-methods">
+          <a class="contact-method" href="https://wa.me/96171437993" target="_blank">
+            <div class="method-icon" style="background:rgba(37,211,102,0.12);border-color:rgba(37,211,102,0.3)">💬</div>
+            <div class="method-info">
+              <div class="method-label" data-en="WhatsApp" data-ar="واتساب">WhatsApp</div>
+              <div class="method-value" data-en="Chat with us instantly" data-ar="تحدث معنا فوراً">Chat with us instantly</div>
+            </div>
+            <span style="color:var(--muted)">→</span>
+          </a>
+          <a class="contact-method" href="mailto:webqora@gmail.com">
+            <div class="method-icon">✉️</div>
+            <div class="method-info">
+              <div class="method-label" data-en="Email" data-ar="البريد الإلكتروني">Email</div>
+              <div class="method-value">hello@webqora.com</div>
+            </div>
+            <span style="color:var(--muted)">→</span>
+          </a>
+          <div class="contact-method">
+            <div class="method-icon">⏰</div>
+            <div class="method-info">
+              <div class="method-label" data-en="Response Time" data-ar="وقت الرد">Response Time</div>
+              <div class="method-value" data-en="Within 2 hours" data-ar="خلال ساعتين">Within 2 hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="1000615053.png" alt="WebQora" onerror="this.style.display='none'" />
+          <span class="footer-logo-text">WEBQORA</span>
+        </div>
+        <p class="footer-tagline" data-en="Building digital excellence for businesses around the world. Let's create something amazing together." data-ar="نبني التميز الرقمي للشركات حول العالم. لنصنع شيئاً رائعاً معاً.">Building digital excellence for businesses around the world. Let's create something amazing together.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="https://wa.me/96171437993" target="_blank" title="WhatsApp">💬</a>
+          <a class="social-btn" href="#" title="Instagram">📷</a>
+          <a class="social-btn" href="#" title="LinkedIn">💼</a>
+          <a class="social-btn" href="#" title="Twitter/X">🐦</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Services" data-ar="الخدمات">Services</h4>
+        <ul>
+          <li><a href="#services" data-en="Web Development" data-ar="تطوير المواقع">Web Development</a></li>
+          <li><a href="#services" data-en="UI/UX Design" data-ar="تصميم واجهة المستخدم">UI/UX Design</a></li>
+          <li><a href="#services" data-en="E-Commerce" data-ar="التجارة الإلكترونية">E-Commerce</a></li>
+          <li><a href="#services" data-en="Performance & SEO" data-ar="الأداء وتحسين محركات البحث">Performance & SEO</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Company" data-ar="الشركة">Company</h4>
+        <ul>
+          <li><a href="#why" data-en="About Us" data-ar="من نحن">About Us</a></li>
+          <li><a href="#portfolio" data-en="Portfolio" data-ar="أعمالنا">Portfolio</a></li>
+          <li><a href="#testimonials" data-en="Testimonials" data-ar="آراء العملاء">Testimonials</a></li>
+          <li><a href="#contact" data-en="Contact" data-ar="تواصل">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact" data-ar="تواصل">Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/96171437993" target="_blank" data-en="WhatsApp Chat" data-ar="واتساب">WhatsApp Chat</a></li>
+          <li><a href="mailto:webqora@gmail.com">webqora@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy" data-en="© 2025 WebQora. All rights reserved." data-ar="© 2025 ويب قورا. جميع الحقوق محفوظة.">© 2025 WebQora. All rights reserved.</p>
+      <p class="footer-copy" data-en="Building Digital Excellence" data-ar="نبني التميز الرقمي">Building Digital Excellence</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT ──────────────────────────────────────────────── -->
+<a class="wa-float" href="https://wa.me/96171437993?text=Hello%20WebQora%2C%20I'm%20interested%20in%20your%20services!" target="_blank">
+  <div class="wa-pulse"></div>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <div class="wa-tooltip" data-en="Chat on WhatsApp" data-ar="تحدث عبر واتساب">Chat on WhatsApp</div>
+</a>
+
+<script>
+  /* ─── LANGUAGE TOGGLE ─────────────────────────────────────────── */
+  let isArabic = false;
+  const WA_NUMBER = '96171437993'; // ← غيّر هذا الرقم لرقمك الفعلي
+
+  function toggleLang() {
+    isArabic = !isArabic;
+    const body = document.body;
+    const html = document.documentElement;
+
+    if (isArabic) {
+      body.classList.add('ar');
+      html.setAttribute('lang', 'ar');
+      html.setAttribute('dir', 'rtl');
+    } else {
+      body.classList.remove('ar');
+      html.setAttribute('lang', 'en');
+      html.setAttribute('dir', 'ltr');
+    }
+
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const key = isArabic ? 'ar' : 'en';
+      el.textContent = el.dataset[key];
+    });
+
+    document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+      el.placeholder = isArabic ? el.dataset.placeholderAr : el.dataset.placeholderEn;
+    });
+
+    document.getElementById('langBtn').textContent = isArabic ? 'EN' : 'عربي';
+    document.getElementById('mobileLangBtn').textContent = isArabic ? 'EN' : 'عربي';
+
+    // Update WhatsApp link
+    const waLinks = document.querySelectorAll('a[href*="wa.me"]');
+    const waMsg = isArabic
+      ? 'مرحباً ويب قورا، أنا مهتم بخدماتكم!'
+      : 'Hello WebQora, I\'m interested in your services!';
+    waLinks.forEach(l => {
+      l.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+    });
+  }
+
+  /* ─── WHATSAPP FORM SEND ──────────────────────────────────────── */
+  function sendViaWhatsApp() {
+    const name = document.getElementById('nameInput').value.trim();
+    const email = document.getElementById('emailInput').value.trim();
+    const service = document.getElementById('serviceSelect').options[document.getElementById('serviceSelect').selectedIndex]?.text || '';
+    const msg = document.getElementById('msgInput').value.trim();
+
+    if (!name || !msg) {
+      alert(isArabic ? 'يرجى ملء الاسم وتفاصيل المشروع على الأقل.' : 'Please fill in at least your name and project details.');
+      return;
+    }
+
+    const text = isArabic
+      ? `مرحباً ويب قورا 👋\n\n*الاسم:* ${name}\n*البريد:* ${email || 'غير محدد'}\n*الخدمة:* ${service}\n\n*تفاصيل المشروع:*\n${msg}`
+      : `Hello WebQora 👋\n\n*Name:* ${name}\n*Email:* ${email || 'Not provided'}\n*Service:* ${service}\n\n*Project Details:*\n${msg}`;
+
+    document.getElementById('successMsg').classList.add('show');
+    setTimeout(() => {
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+      document.getElementById('successMsg').classList.remove('show');
+    }, 800);
+  }
+
+  /* ─── NAVBAR SCROLL ───────────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ─── MOBILE MENU ─────────────────────────────────────────────── */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  /* ─── SCROLL REVEAL ───────────────────────────────────────────── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ─── COUNTER ANIMATION ───────────────────────────────────────── */
+  function animateCounter(el, target, suffix = '') {
+    let start = 0;
+    const duration = 1500;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const val = Math.floor(progress * target);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ─── SMOOTH ANCHOR SCROLL ────────────────────────────────────── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ─── INIT PLACEHOLDERS ───────────────────────────────────────── */
+  document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+    el.placeholder = el.dataset.placeholderEn;
+  });
+</script>
+</body>
+</html>
